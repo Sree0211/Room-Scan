@@ -68,4 +68,12 @@ Testing/
 .cache/
 
 # Calibration input images
-data/calib_input/*
+data/calib_input/**
+!data/calib_input/.gitkeep
+
+# Python environments
+.venv
+venv/
+__pycache__/
+.Python
+__pypackages__/

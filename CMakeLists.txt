@@ -4,29 +4,50 @@ project(RoomScan VERSION 0.1.0 LANGUAGES CXX)
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
 include(CTest)
+include(cmake/Dependencies.cmake)
 
-find_package(Eigen3 CONFIG REQUIRED)
-find_package(OpenCV CONFIG REQUIRED COMPONENTS 
-    core
-    imgproc
-    calib3d)
-find_package(Ceres CONFIG REQUIRED)
+# Function that sets common compiler configs
+function(rs_configure_target target)
+    target_compile_features(${target} PRIVATE cxx_std_17)
+    set_target_properties(${target} PROPERTIES CXX_EXTENSIONS OFF)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE 
+            /W4
+            /permissive-
+        )
+    else()
+        target_compile_options(${target} PRIVATE
+            -Wall
+            -Wextra
+            -Wpedantic    
+        )
+    endif()
+endfunction()
 
-add_executable(RoomScan 
-    apps/main.cpp)
-
-target_compile_features(RoomScan PRIVATE cxx_std_17)
-
-set_target_properties(RoomScan PROPERTIES
-    CXX_EXTENSIONS OFF
+# Calibration lib
+add_library(rs_calib
+    libs/calib/CalibHandler.cpp
 )
 
-target_link_libraries(RoomScan PRIVATE
-    Eigen3::Eigen 
-    ${OpenCV_LIBS}
-    Ceres::ceres 
+target_include_directories(rs_calib PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/libs/calib
 )
 
+# Executables
+add_executable(rs_calibrate apps/rs_calibrate/main.cpp)
+add_executable(rs_record apps/rs_record/main.cpp)
+add_executable(rs_scan apps/rs_scan/main.cpp)
+
+foreach(target IN ITEMS rs_calibrate rs_record rs_scan rs_calib)
+    rs_configure_target(${target})
+    target_link_libraries(${target} PRIVATE ${OpenCV_LIBS})
+endforeach()
+
+target_link_libraries(rs_calibrate PRIVATE
+    rs_calib
+)
+
+# Tests
 if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()

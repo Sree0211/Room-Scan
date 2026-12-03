@@ -1,17 +1,45 @@
-#include <opencv2/core.hpp>
-#include <opencv2/imgproc.hpp>
 
+#include "CalibHandler.h"
+
+#include <iomanip>
 #include <iostream>
 
-int main()
+int main(int argc, char* argv[])
 {
-    cv::Mat image = cv::Mat::zeros(100, 100, CV_8UC1);
+    if (argc < 2 || argc > 3)
+    {
+        std::cerr << "Usage: rs_calibrate <image_directory> [output_yaml]\n";
+        return 1;
+    }
 
-    cv::circle(image, cv::Point(50, 50), 20, cv::Scalar(255), -1);
+    const std::string imageDirectory = argv[1];
+    const std::string outputPath = argc == 3 ? argv[2] : "calib.yaml";
 
-    std::cout << "OpenCV version: " << CV_VERSION << '\n';
-    std::cout << "Image size: " << image.cols << " x " << image.rows << '\n';
-    std::cout << "Center pixel: " << static_cast<int>(image.at<uchar>(50, 50)) << '\n';
+    rs::CalibrationConfig config;
+    rs::CalibHandler calibration(config);
+
+    const rs::CalibrationResult result = calibration.calibrate(imageDirectory);
+    if (!result.success)
+    {
+        std::cerr << "Calibration failed: " << result.message << '\n';
+        return 1;
+    }
+
+    std::string errorMessage;
+    if (!calibration.saveResult(result, outputPath, errorMessage))
+    {
+        std::cerr << "Could not save calibration: " << errorMessage << '\n';
+        return 1;
+    }
+
+    std::cout << "Calibration successful\n";
+    std::cout << "Image size: " << result.imageSize.width << " x " << result.imageSize.height << '\n';
+    std::cout << "Accepted images: " << result.views.size() << '\n';
+    std::cout << std::fixed << std::setprecision(4);
+    std::cout << "Reprojection RMS: " << result.rmsReprojErrorPx << " px\n";
+    std::cout << "\nCamera matrix:\n" << result.cameraMatrix << '\n';
+    std::cout << "\nDistortion coefficients:\n" << result.distortedCoefficients << '\n';
+    std::cout << "\nCalibration saved to: " << outputPath << '\n';
 
     return 0;
 }

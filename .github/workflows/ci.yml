@@ -1,0 +1,37 @@
+name: Build RoomScan
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install dependencies
+        run: |
+            sudo apt update
+            sudo apt install -y ninja-build \
+            cmake \
+            build-essential \
+            git
+      - name: Vcpkg Install
+        run: |
+            git clone https://github.com/microsoft/vcpkg.git "$RUNNER_TEMP/vcpkg" 
+            "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
+            echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+
+      - name: Configure CMake
+        run: cmake --preset linux-release
+      - name: Build RoomScan
+        run: cmake --build --preset build-linux-release
+      - name: List tests
+        run: ctest --test-dir build/linux/Release -N
+      - name: Run tests
+        run: ctest --test-dir build --output-on-failure
+      - name: Run GoogleTest
+        run: ./build/linux/Release/test_cameraModel --gtest_list_tests
