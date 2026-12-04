@@ -33,12 +33,22 @@ target_include_directories(rs_calib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/libs/calib
 )
 
+# Dataset I/O library
+add_library(rs_io
+    libs/io/DatasetV1.cpp
+)
+
+target_include_directories(rs_io PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/libs/core
+    ${CMAKE_CURRENT_SOURCE_DIR}/libs/io
+)
+
 # Executables
 add_executable(rs_calibrate apps/rs_calibrate/main.cpp)
 add_executable(rs_record apps/rs_record/main.cpp)
 add_executable(rs_scan apps/rs_scan/main.cpp)
 
-foreach(target IN ITEMS rs_calibrate rs_record rs_scan rs_calib)
+foreach(target IN ITEMS rs_calibrate rs_record rs_scan rs_calib rs_io)
     rs_configure_target(${target})
     target_link_libraries(${target} PRIVATE ${OpenCV_LIBS})
 endforeach()

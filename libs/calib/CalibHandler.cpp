@@ -2,6 +2,7 @@
 
 
 #include <opencv2/aruco.hpp>
+#include <opencv2/aruco/charuco.hpp>
 #include <opencv2/calib3d.hpp>
 #include <opencv2/imgcodecs.hpp>
 
@@ -149,14 +150,14 @@ namespace rs
       std::vector<cv::Mat> rotationVectors;
       std::vector<cv::Mat> translationVectors;
 
-      const double rms = cv::calibrateCamera(
-          objectPoints,
-          imagePoints,
-          result.imageSize,
-          result.cameraMatrix,
-          result.distortedCoefficients,
-          rotationVectors,
-          translationVectors);
+    //   const double rms = cv::calibrateCamera(
+    //       objectPoints,
+    //       imagePoints,
+    //       result.imageSize,
+    //       result.cameraMatrix,
+    //       result.distortedCoefficients,
+    //       rotationVectors,
+    //       translationVectors);
 
       // Calculate reprojection errors for individual views.
       double totalSquaredError = 0.0;
@@ -234,12 +235,9 @@ namespace rs
 
             storage << "image_width" << result.imageSize.width;
             storage << "image_height" << result.imageSize.height;
-
             storage << "camera_matrix" << result.cameraMatrix;
             storage << "distortion_coefficients" << result.distortedCoefficients;
-
             storage << "rms_reprojection_error_px"<< result.rmsReprojErrorPx;
-
             storage << "board_width" << m_calibCfg.boardSize.width;
             storage << "board_height" << m_calibCfg.boardSize.height;
             storage << "square_length_m" << m_calibCfg.squareLength;

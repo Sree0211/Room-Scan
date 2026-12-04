@@ -5,6 +5,7 @@ find_package(Eigen3 CONFIG REQUIRED)
 find_package(OpenCV CONFIG REQUIRED COMPONENTS
     core
     imgproc
+    imgcodecs
     calib3d
     aruco 
     highgui

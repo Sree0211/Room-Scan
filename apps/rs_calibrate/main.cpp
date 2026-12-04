@@ -8,7 +8,7 @@ int main(int argc, char* argv[])
 {
     if (argc < 2 || argc > 3)
     {
-        std::cerr << "Usage: rs_calibrate <image_directory> [output_yaml]\n";
+        std::cerr << "Run: rs_calibrate <image_directory> [output_yaml]\n";
         return 1;
     }
 
@@ -35,7 +35,9 @@ int main(int argc, char* argv[])
     std::cout << "Calibration successful\n";
     std::cout << "Image size: " << result.imageSize.width << " x " << result.imageSize.height << '\n';
     std::cout << "Accepted images: " << result.views.size() << '\n';
+    
     std::cout << std::fixed << std::setprecision(4);
+
     std::cout << "Reprojection RMS: " << result.rmsReprojErrorPx << " px\n";
     std::cout << "\nCamera matrix:\n" << result.cameraMatrix << '\n';
     std::cout << "\nDistortion coefficients:\n" << result.distortedCoefficients << '\n';
