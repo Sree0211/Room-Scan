@@ -8,34 +8,54 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
-    
+    name: Build (${{ matrix.name }})
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Linux
+            os: ubuntu-24.04
+            configure_preset: linux-release
+            build_preset: build-linux-release
+            test_dir: build/linux/Release
+
+          - name: macOS
+            os: macos-15-intel
+            configure_preset: macos-ninja-debug
+            build_preset: build-macos-debug
+            test_dir: build/macos/Debug
+
+    env:
+      VCPKG_ROOT: ${{ runner.temp }}/vcpkg
+
     steps:
       - uses: actions/checkout@v4
-      - name: Install dependencies
+
+      - name: Install Linux dependencies
+        if: runner.os == 'Linux'
         run: |
-            sudo apt update
-            sudo apt install -y ninja-build \
-            cmake \
-            build-essential \
-            git
-      - name: Vcpkg Install
+          sudo apt update
+          sudo apt install -y \
+            cmake ninja-build build-essential \
+            git curl zip unzip tar pkg-config
+
+      - name: Install macOS dependencies
+        if: runner.os == 'macOS'
         run: |
-            git clone https://github.com/microsoft/vcpkg.git "$RUNNER_TEMP/vcpkg" 
-            "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
-            echo "VCPKG_ROOT=$RUNNER_TEMP/vcpkg" >> "$GITHUB_ENV"
+          brew install cmake ninja
+
+      - name: Install vcpkg
+        run: |
+          git clone https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
+          "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
 
       - name: Configure CMake
-        run: cmake --preset linux-release
+        run: cmake --preset ${{ matrix.configure_preset }}
 
       - name: Build RoomScan
-        run: cmake --build --preset build-linux-release
-
-      - name: List tests
-        run: ctest --test-dir build/linux/Release -N
+        run: cmake --build --preset ${{ matrix.build_preset }} --parallel 4
 
       - name: Run tests
-        run: ctest --test-dir build --output-on-failure
-        
-      - name: Run GoogleTest
-        run: ./build/linux/Release/test_cameraModel --gtest_list_tests
+        run: ctest --test-dir ${{ matrix.test_dir }} --output-on-failure

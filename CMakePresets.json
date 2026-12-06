@@ -7,7 +7,6 @@
     },
     "configurePresets":[
         {
-            "$comment": "MacOS Setup - Debug",
             "name": "macos-ninja-debug",
             "displayName": "macOS Debug",
             "description": "Build in macOs for debug mode",
