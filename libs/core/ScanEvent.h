@@ -16,7 +16,7 @@ namespace rs
         std::int64_t deviceTimestampUs = 0;
 
         // Host time when the event was received
-        std::int64_t hostReceiptTimestampsNs = 0;
+        std::int64_t hostReceiptTimestampNs = 0;
 
         std::string type;
 

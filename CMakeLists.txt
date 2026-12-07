@@ -33,9 +33,21 @@ target_include_directories(rs_calib PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/libs/calib
 )
 
+# Camera model lib
+add_library(rs_camera
+    libs/camera/CameraModel.cpp
+)
+
+target_include_directories(rs_camera PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/libs/camera
+)
+
+
 # Dataset I/O library
 add_library(rs_io
     libs/io/DatasetV1.cpp
+    libs/io/SerialProtocol.cpp
+    libs/io/SerialPort.cpp
 )
 
 target_include_directories(rs_io PUBLIC
@@ -48,13 +60,29 @@ add_executable(rs_calibrate apps/rs_calibrate/main.cpp)
 add_executable(rs_record apps/rs_record/main.cpp)
 add_executable(rs_scan apps/rs_scan/main.cpp)
 
-foreach(target IN ITEMS rs_calibrate rs_record rs_scan rs_calib rs_io)
+foreach(target IN ITEMS
+    rs_calib
+    rs_camera
+    rs_io
+    rs_calibrate
+    rs_record
+    rs_scan
+)
     rs_configure_target(${target})
     target_link_libraries(${target} PRIVATE ${OpenCV_LIBS})
 endforeach()
 
 target_link_libraries(rs_calibrate PRIVATE
     rs_calib
+)
+
+target_link_libraries(rs_scan PRIVATE
+    rs_camera
+)
+
+target_link_libraries(rs_record PRIVATE
+    rs_io 
+    Threads::Threads
 )
 
 # Tests

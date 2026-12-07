@@ -19,7 +19,7 @@ namespace rs
 
         std::uint64_t frameCount = 0;
         std::uint64_t eventCount = 0;
-    }
+    };
 } // namespace rs
 
 #endif

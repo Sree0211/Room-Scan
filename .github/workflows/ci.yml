@@ -27,9 +27,6 @@ jobs:
             build_preset: build-macos-debug
             test_dir: build/macos/Debug
 
-    env:
-      VCPKG_ROOT: ${{ runner.temp }}/vcpkg
-
     steps:
       - uses: actions/checkout@v4
 
@@ -48,8 +45,10 @@ jobs:
 
       - name: Install vcpkg
         run: |
+          export VCPKG_ROOT="$RUNNER_TEMP/vcpkg"
           git clone https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
           "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
+          echo "VCPKG_ROOT=$VCPKG_ROOT" >> "$GITHUB_ENV"
 
       - name: Configure CMake
         run: cmake --preset ${{ matrix.configure_preset }}

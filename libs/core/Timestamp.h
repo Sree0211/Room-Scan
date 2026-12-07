@@ -6,7 +6,7 @@
 namespace rs
 {
     // Time in nano seconds
-    using TimestampNS = std::int64_t
+    using TimestampNS = std::int64_t;
 
 } // namespace rs
 

@@ -12,5 +12,8 @@ find_package(OpenCV CONFIG REQUIRED COMPONENTS
     videoio
 )
 
+# Threads
+find_package(Threads REQUIRED)
+
 # Ceres
 find_package(Ceres CONFIG REQUIRED)
