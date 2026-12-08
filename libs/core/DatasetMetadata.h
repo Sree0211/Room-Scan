@@ -6,7 +6,6 @@
 
 namespace rs
 {
-
     struct DatasetMetadata
     {
         int formatVersion = 1;

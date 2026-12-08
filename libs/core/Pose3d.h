@@ -13,7 +13,7 @@ namespace rs
 
 struct Pose3d
 {
-    Eigen::Quaterniond rotation = Eigen:Quarterniond::Identity();
+    Eigen::Quaterniond rotation = Eigen:Quaterniond::Identity();
     Eigen::Vector3d translation = Eigen::Vector3d::Zero();
     
     Eigen::Vector3d transformPoint(const Eigen::Vector3d& pointInChild) const

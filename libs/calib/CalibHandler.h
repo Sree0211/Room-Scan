@@ -17,14 +17,10 @@ namespace rs
         ~CalibHandler() = default;
 
         CalibrationResult calibrate(const std::string& imageDirectory);
-        
-        bool saveResult(
-            const CalibrationResult& result,
-            const std::string& outputPath,
+        bool saveResult(const CalibrationResult& result, const std::string& outputPath,
             std::string& errorMessage) const;
             
     private:
-
         CalibrationConfig m_calibCfg;    
     };
 

@@ -3,7 +3,7 @@ import cv2
 from pathlib import Path
 from datetime import datetime
 
-image_dest_path = Path(f"/Users/sreenathswaminathan/Desktop/Uni-Docs/Autonomous fahren kurs/CV Project/Room-Scan/data/calib_input")
+image_dest_path = Path(f"data/calib_input")
 
 cap = cv2.VideoCapture(0)
 

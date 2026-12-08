@@ -1,10 +1,17 @@
-#pragma once
+#ifndef SCANRESULT_H
+#define SCANRESULT_H
 
-#include "io/Dataset.h"
+#include "io/DatasetV1.h"
 
-struct ScanResult{
-    FloorPlan plan;
-    ScanReport report;
+namespace rs::pipeline
+{
+    struct ScanResult{
+        FloorPlan plan;
+        ScanReport report;
 
-    ScanResult runScan(const Dataset& data, const CalibHandler& calib, const ScanConfig& cfg);
-}
+        ScanResult runScan(const Dataset& data, const CalibHandler& calib, 
+            const ScanConfig& cfg);
+    };
+} // namepsace rs::pipeline
+
+#endif

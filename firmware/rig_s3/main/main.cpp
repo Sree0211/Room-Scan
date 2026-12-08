@@ -11,7 +11,7 @@
 namespace
 {
     constexpr gpio_num_t kBootButtonGpio = GPIO_NUM_0;
-    constepxr int64_t kDebounceTimeUs = 50'000;
+    constexpr int64_t kDebounceTimeUs = 50'000;
     constexpr int64_t kHeartbeatIntervalUs = 2'000'000;
 
     constexpr char kFirmwareVersion[] = "0.1.0";
@@ -87,7 +87,7 @@ extern "C" void app_main()
 {
     configureBootButton();
 
-    std::printf("ROOMSCAN, 1, ESP32-S3,%s\n", kFirmwareVersion);
+    std::printf("ROOMSCAN,1,ESP32-S3,%s\n", kFirmwareVersion);
     std::fflush(stdout);
     emitEvent("DEVICE_READY",0);
     monitorButtonAndHeartbeat();

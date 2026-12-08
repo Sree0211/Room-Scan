@@ -32,7 +32,6 @@ namespace
         const auto now = std::chrono::steady_clock::now();
         const auto elapsed = std::chrono::duration_cast<std::chrono::nanoseconds>(
                 now.time_since_epoch());
-
         return elapsed.count();
     }
 
@@ -52,7 +51,7 @@ namespace
         {
             std::string errorMessage;
 
-            const int count = serialPort.readSome(buffer, sizeof(buffer), errorMessage);
+            const int count = serialPort.readBuffer(buffer, sizeof(buffer), errorMessage);
 
             if (count < 0)
             {
@@ -152,7 +151,6 @@ int main(int argc, char* argv[])
     }
 
     rs::DatasetMetadata metadata;
-
     const double cameraFps = camera.get(cv::CAP_PROP_FPS);
 
     if (cameraFps > 0.0 && cameraFps < 1000.0)
@@ -161,7 +159,6 @@ int main(int argc, char* argv[])
     }
 
     rs::io::DatasetWriter writer;
-
     if (!writer.open(datasetDirectory, metadata, errorMessage))
     {
         std::cerr << "Could not create dataset: " << errorMessage << '\n';

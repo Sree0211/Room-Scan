@@ -1,7 +1,7 @@
 find_package(GTest CONFIG REQUIRED)
 
 add_executable(RoomScanTests 
-    test_cameraModel.cpp)
+    test_serialProtocol.cpp)
 
 target_compile_features(RoomScanTests PRIVATE cxx_std_17)
 

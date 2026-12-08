@@ -6,22 +6,15 @@
 
 namespace rs
 {
-    // Esp32 event and host & device timestamps
+    // Esp32 event, host & device timestamps
     // we need to develop clock synchronization module to address the clock timings
     struct ScanEvent
     {
-        std::uint64_t sequence = 0;
-
-        // Esp32 clock in microseconds
-        std::int64_t deviceTimestampUs = 0;
-
-        // Host time when the event was received
-        std::int64_t hostReceiptTimestampNs = 0;
-
+        std::uint64_t sequence = 0;             // Sequential event identifier
+        std::int64_t deviceTimestampUs = 0;     // Esp32 clock in microseconds
+        std::int64_t hostReceiptTimestampNs = 0;// Host time when the event was received
         std::string type;
-
-        // Simple numeric payload for the initial protocol
-        std::int64_t value = 0;
+        std::int64_t value = 0;                 // Simple numeric payload for initial protocol
     };
 
 }

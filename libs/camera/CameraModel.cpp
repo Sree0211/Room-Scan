@@ -59,11 +59,8 @@ namespace rs
 
             const int coefficientCount = static_cast<int>(distortionCoefficients.total());
 
-            if (coefficientCount != 4
-                && coefficientCount != 5
-                && coefficientCount != 8
-                && coefficientCount != 12
-                && coefficientCount != 14)
+            if (coefficientCount != 4 && coefficientCount != 5 && coefficientCount != 8
+                && coefficientCount != 12 && coefficientCount != 14)
             {
                 errorMessage = "Unsupported distortion coefficient count.";
                 return false;
@@ -84,8 +81,7 @@ namespace rs
             const double cx = cameraMatrix.at<double>(0, 2);
             const double cy = cameraMatrix.at<double>(1, 2);
 
-            if (fx <= 0.0 || fy <= 0.0
-                || !std::isfinite(cx) || !std::isfinite(cy))
+            if (fx <= 0.0 || fy <= 0.0 || !std::isfinite(cx) || !std::isfinite(cy))
             {
                 errorMessage = "Invalid camera intrinsic parameters.";
                 return false;
@@ -109,23 +105,17 @@ namespace rs
         }
         catch (const cv::Exception& exception)
         {
-            errorMessage =
-                "OpenCV calibration loading error: "
-                + std::string(exception.what());
+            errorMessage = "OpenCV calibration loading error: " + std::string(exception.what());
             return false;
         }
         catch (const std::exception& exception)
         {
-            errorMessage =
-                "Calibration loading error: "
-                + std::string(exception.what());
+            errorMessage = "Calibration loading error: " + std::string(exception.what());
             return false;
         }
     }
 
-    bool CameraModel::projectPoint(
-        const cv::Point3f& point,
-        cv::Point2f& pixel,
+    bool CameraModel::projectPoint( const cv::Point3f& point, cv::Point2f& pixel, 
         std::string& errorMessage) const
     {
         if (!m_isValid)
@@ -134,9 +124,7 @@ namespace rs
             return false;
         }
 
-        if (!std::isfinite(point.x)
-            || !std::isfinite(point.y)
-            || !std::isfinite(point.z)
+        if (!std::isfinite(point.x) || !std::isfinite(point.y) || !std::isfinite(point.z)
             || point.z <= 0.0f)
         {
             errorMessage = "Invalid 3D point in camera coordinates.";
@@ -173,9 +161,7 @@ namespace rs
         }
     }
 
-    bool CameraModel::undistortPoint(
-        const cv::Point2f& distortedPixel,
-        cv::Point2f& undistortedPixel,
+    bool CameraModel::undistortPoint( const cv::Point2f& distortedPixel, cv::Point2f& undistortedPixel,
         std::string& errorMessage) const
     {
         if (!m_isValid)
@@ -184,8 +170,7 @@ namespace rs
             return false;
         }
 
-        if (!std::isfinite(distortedPixel.x)
-            || !std::isfinite(distortedPixel.y))
+        if (!std::isfinite(distortedPixel.x) || !std::isfinite(distortedPixel.y))
         {
             errorMessage = "Invalid image point.";
             return false;
@@ -193,10 +178,7 @@ namespace rs
 
         try
         {
-            const std::vector<cv::Point2f> inputPoints{
-                distortedPixel
-            };
-
+            const std::vector<cv::Point2f> inputPoints{distortedPixel};
             std::vector<cv::Point2f> outputPoints;
 
             cv::undistortPoints(

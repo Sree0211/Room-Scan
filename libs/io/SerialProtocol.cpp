@@ -7,11 +7,9 @@ namespace rs::io
 {
     namespace
     {
-        std::vector<std::string_view> splitFields(
-            std::string_view line)
+        std::vector<std::string_view> splitFields(std::string_view line)
         {
             std::vector<std::string_view> fields;
-
             std::size_t start = 0;
 
             while (true)
@@ -25,7 +23,6 @@ namespace rs::io
                 }
 
                 fields.push_back(line.substr(start, separator - start));
-
                 start = separator + 1;
             }
 
@@ -33,9 +30,7 @@ namespace rs::io
         }
 
         template<typename T>
-        bool parseInteger(
-            std::string_view text,
-            T& value)
+        bool parseInteger(std::string_view text, T& value)
         {
             if (text.empty())
             {
@@ -45,10 +40,9 @@ namespace rs::io
             const char* begin = text.data();
             const char* end = begin + text.size();
 
-            const auto result = std::from_chars(begin, end, value);
+            const T result = std::from_chars(begin, end, value);
 
-            return result.ec == std::errc{} &&
-                   result.ptr == end;
+            return result.ec == std::errc{} && result.ptr == end;
         }
 
         bool isValidEventName(std::string_view name)
@@ -92,8 +86,7 @@ namespace rs::io
 
             if (character == '\n')
             {
-                if (!m_buffer.empty() &&
-                    m_buffer.back() == '\r')
+                if (!m_buffer.empty() && m_buffer.back() == '\r')
                 {
                     m_buffer.pop_back();
                 }
@@ -139,7 +132,6 @@ namespace rs::io
         if (fields.size() == 4 && fields[0] == "ROOMSCAN")
         {
             int version = 0;
-
             if (!parseInteger(fields[1], version) || version != 1 ||
                 fields[2].empty() || fields[3].empty())
             {

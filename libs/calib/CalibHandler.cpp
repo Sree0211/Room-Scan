@@ -44,8 +44,7 @@ namespace rs
     {
     }
 
-    CalibrationResult CalibHandler::calibrate(
-        const std::string& imageDirectory)
+    CalibrationResult CalibHandler::calibrate(const std::string& imageDirectory)
     {
         namespace fs = std::filesystem;
 
@@ -75,14 +74,21 @@ namespace rs
                 return makeFailure("No calibration images found.");
             }
 
-            const auto dictionary =
-                cv::aruco::getPredefinedDictionary(m_calibCfg.dictionary);
-
+            const auto dictionary = cv::aruco::getPredefinedDictionary(m_calibCfg.dictionary);
             const cv::aruco::CharucoBoard board(
                 m_calibCfg.boardSize,
                 m_calibCfg.squareLength,
                 m_calibCfg.markerLength,
                 dictionary);
+
+#ifdef DEBUG_
+            const auto chessboardCorners = board.getChessboardCorners();
+            for(std::size_t i = 0; i < chessboardCorners.size(); ++i){
+                const auto& point = chessboardCorners[i];
+                std::cout << "ChArUco ID: "<<i << " -> 3D point: ("<<point.x <<" ,"<< point.y
+                    <<" ," << point.z << ")\n";
+            }
+#endif
 
             cv::aruco::DetectorParameters detectorParams;
 
@@ -225,8 +231,7 @@ namespace rs
                 return makeFailure("No calibration points were available.");
             }
 
-            const double calculatedRms = std::sqrt(
-                totalSquaredError / (2.0 * totalPointCount));
+            const double calculatedRms = std::sqrt(totalSquaredError / (2.0 * totalPointCount));
 
             result.rmsReprojErrorPx = static_cast<float>(calculatedRms);
             result.success = true;
@@ -244,9 +249,7 @@ namespace rs
         }
     }
 
-    bool CalibHandler::saveResult(
-        const CalibrationResult& result,
-        const std::string& outputPath,
+    bool CalibHandler::saveResult(const CalibrationResult& result, const std::string& outputPath,
         std::string& errorMessage) const
     {
         if (!result.success)
@@ -261,26 +264,21 @@ namespace rs
 
             if (!storage.isOpened())
             {
-                errorMessage =
-                    "Could not open calibration output file: " + outputPath;
+                errorMessage = "Could not open calibration output file: " + outputPath;
                 return false;
             }
 
             storage << "image_width" << result.imageSize.width;
             storage << "image_height" << result.imageSize.height;
             storage << "camera_matrix" << result.cameraMatrix;
-            storage << "distortion_coefficients"
-                    << result.distortedCoefficients;
-            storage << "rms_reprojection_error_px"
-                    << result.rmsReprojErrorPx;
+            storage << "distortion_coefficients" << result.distortedCoefficients;
+            storage << "rms_reprojection_error_px" << result.rmsReprojErrorPx;
             storage << "board_width" << m_calibCfg.boardSize.width;
             storage << "board_height" << m_calibCfg.boardSize.height;
             storage << "square_length_m" << m_calibCfg.squareLength;
             storage << "marker_length_m" << m_calibCfg.markerLength;
-            storage << "dictionary"
-                    << static_cast<int>(m_calibCfg.dictionary);
-            storage << "accepted_image_count"
-                    << static_cast<int>(result.views.size());
+            storage << "dictionary" << static_cast<int>(m_calibCfg.dictionary);
+            storage << "accepted_image_count" << static_cast<int>(result.views.size());
 
             storage << "views" << "[";
 

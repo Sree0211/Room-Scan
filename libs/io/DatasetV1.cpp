@@ -76,9 +76,7 @@ namespace rs::io
         }
     }
 
-    bool DatasetWriter::open(
-        const std::filesystem::path& directory,
-        DatasetMetadata metadata,
+    bool DatasetWriter::open( const std::filesystem::path& directory, DatasetMetadata metadata,
         std::string& errorMessage)
     {
         if (m_isOpen)
@@ -118,11 +116,8 @@ namespace rs::io
 
             m_metadata = std::move(metadata);
 
-            const auto framePath =
-                m_directory / "frames" / "frames.csv";
-
-            const auto eventPath =
-                m_directory / "events" / "events.csv";
+            const auto framePath = m_directory / "frames" / "frames.csv";
+            const auto eventPath = m_directory / "events" / "events.csv";
 
             m_frameFile.open(framePath);
             if (!m_frameFile.is_open())
@@ -141,8 +136,7 @@ namespace rs::io
             }
 
             m_frameFile << "sequence,timestamp_ns,filename\n";
-            m_eventFile
-                << "sequence,device_timestamp_us,"
+            m_eventFile << "sequence,device_timestamp_us," 
                 << "host_receipt_timestamp_ns,type,value\n";
 
             if (!m_frameFile.good() || !m_eventFile.good())
@@ -174,9 +168,7 @@ namespace rs::io
         }
     }
 
-    bool DatasetWriter::writeFrame(
-        const FrameRecord& frame,
-        std::string& errorMessage)
+    bool DatasetWriter::writeFrame(const FrameRecord& frame, std::string& errorMessage)
     {
         if (!m_isOpen)
         {
@@ -203,15 +195,13 @@ namespace rs::io
             return false;
         }
 
-        if (m_metadata.cameraWidth != 0 &&
-            frame.image.cols != m_metadata.cameraWidth)
+        if (m_metadata.cameraWidth != 0 && frame.image.cols != m_metadata.cameraWidth)
         {
             errorMessage = "Frame width does not match dataset metadata.";
             return false;
         }
 
-        if (m_metadata.cameraHeight != 0 &&
-            frame.image.rows != m_metadata.cameraHeight)
+        if (m_metadata.cameraHeight != 0 && frame.image.rows != m_metadata.cameraHeight)
         {
             errorMessage = "Frame height does not match dataset metadata.";
             return false;
@@ -228,10 +218,7 @@ namespace rs::io
                 return false;
             }
 
-            m_frameFile
-                << frame.sequence << ','
-                << frame.timestampNs << ','
-                << filename << '\n';
+            m_frameFile << frame.sequence << ',' << frame.timestampNs << ',' << filename << '\n';
 
             if (!m_frameFile.good())
             {
@@ -270,9 +257,7 @@ namespace rs::io
         }
     }
 
-    bool DatasetWriter::writeEvent(
-        const ScanEvent& event,
-        std::string& errorMessage)
+    bool DatasetWriter::writeEvent(const ScanEvent& event, std::string& errorMessage)
     {
         if (!m_isOpen)
         {
@@ -280,17 +265,15 @@ namespace rs::io
             return false;
         }
 
-        if (event.sequence == 0 ||
-            event.sequence <= m_lastEventSequence)
+        if (event.sequence == 0 || event.sequence <= m_lastEventSequence)
         {
             errorMessage = "Event sequence numbers must be positive and increasing.";
             return false;
         }
 
-        if (event.deviceTimestampUs < 0 ||
-            event.hostReceiptTimestampNs < 0)
+        if (event.deviceTimestampUs < 0 || event.hostReceiptTimestampNs < 0)
         {
-            errorMessage = "Event timestamps cannot be negative.";
+            errorMessage = "Invalid Event timestamp.";
             return false;
         }
 
@@ -300,12 +283,8 @@ namespace rs::io
             return false;
         }
 
-        m_eventFile
-            << event.sequence << ','
-            << event.deviceTimestampUs << ','
-            << event.hostReceiptTimestampNs << ','
-            << event.type << ','
-            << event.value << '\n';
+        m_eventFile << event.sequence << ',' << event.deviceTimestampUs << ','
+            << event.hostReceiptTimestampNs << ',' << event.type << ',' << event.value << '\n';
 
         if (!m_eventFile.good())
         {
@@ -329,14 +308,12 @@ namespace rs::io
         m_frameFile.flush();
         m_eventFile.flush();
 
-        const bool writeSucceeded =
-            m_frameFile.good() && m_eventFile.good();
+        const bool writeSucceeded = m_frameFile.good() && m_eventFile.good();
 
         m_frameFile.close();
         m_eventFile.close();
 
-        const bool closeSucceeded =
-            !m_frameFile.fail() && !m_eventFile.fail();
+        const bool closeSucceeded = !m_frameFile.fail() && !m_eventFile.fail();
 
         m_isOpen = false;
 
@@ -355,15 +332,12 @@ namespace rs::io
         {
             const auto metadataPath = m_directory / "metadata.yaml";
 
-            cv::FileStorage storage(
-                metadataPath.string(),
-                cv::FileStorage::WRITE);
+            cv::FileStorage storage(metadataPath.string(), cv::FileStorage::WRITE);
 
             if (!storage.isOpened())
             {
                 errorMessage = "Could not open metadata file: " +
                     metadataPath.string();
-
                 return false;
             }
 
@@ -372,10 +346,8 @@ namespace rs::io
             storage << "camera_height" << m_metadata.cameraHeight;
             storage << "camera_fps" << m_metadata.cameraFps;
             storage << "calibration_file" << m_metadata.calibrationFile;
-            storage << "frame_count"
-                    << static_cast<double>(m_metadata.frameCount);
-            storage << "event_count"
-                    << static_cast<double>(m_metadata.eventCount);
+            storage << "frame_count" << static_cast<double>(m_metadata.frameCount);
+            storage << "event_count" << static_cast<double>(m_metadata.eventCount);
 
             storage.release();
             return true;
@@ -387,9 +359,8 @@ namespace rs::io
         }
     }
 
-    bool DatasetReader::open(
-        const std::filesystem::path& directory,
-        std::string& errorMessage)
+    // Dataset Reader
+    bool DatasetReader::open(const std::filesystem::path& directory, std::string& errorMessage)
     {
         m_isOpen = false;
         m_frameIndex.clear();
@@ -398,9 +369,7 @@ namespace rs::io
 
         try
         {
-            cv::FileStorage storage(
-                metadataPath.string(),
-                cv::FileStorage::READ);
+            cv::FileStorage storage(metadataPath.string(), cv::FileStorage::READ);
 
             if (!storage.isOpened())
             {
@@ -434,16 +403,12 @@ namespace rs::io
                 return false;
             }
 
-            m_metadata.frameCount =
-                static_cast<std::uint64_t>(frameCount);
-
-            m_metadata.eventCount =
-                static_cast<std::uint64_t>(eventCount);
+            m_metadata.frameCount = static_cast<std::uint64_t>(frameCount);
+            m_metadata.eventCount = static_cast<std::uint64_t>(eventCount);
 
             m_directory = directory;
 
-            const auto frameIndexPath =
-                m_directory / "frames" / "frames.csv";
+            const auto frameIndexPath = m_directory / "frames" / "frames.csv";
 
             std::ifstream frameFile(frameIndexPath);
 
@@ -451,14 +416,12 @@ namespace rs::io
             {
                 errorMessage = "Could not open frame index: " +
                     frameIndexPath.string();
-
                 return false;
             }
 
             std::string line;
 
-            if (!std::getline(frameFile, line) ||
-                line != "sequence,timestamp_ns,filename")
+            if (!std::getline(frameFile, line) || line != "sequence,timestamp_ns,filename")
             {
                 errorMessage = "Invalid frame CSV header.";
                 return false;
@@ -525,9 +488,7 @@ namespace rs::io
         return m_metadata;
     }
 
-    bool DatasetReader::readFrame(
-        std::uint64_t sequence,
-        FrameRecord& frame,
+    bool DatasetReader::readFrame(std::uint64_t sequence, FrameRecord& frame,
         std::string& errorMessage) const
     {
         if (!m_isOpen)
@@ -544,12 +505,9 @@ namespace rs::io
             return false;
         }
 
-        const auto imagePath =
-            m_directory / "frames" / iterator->second.filename;
+        const auto imagePath = m_directory / "frames" / iterator->second.filename;
 
-        cv::Mat image = cv::imread(
-            imagePath.string(),
-            cv::IMREAD_COLOR);
+        cv::Mat image = cv::imread(imagePath.string(), cv::IMREAD_COLOR);
 
         if (image.empty())
         {
@@ -564,9 +522,7 @@ namespace rs::io
         return true;
     }
 
-    bool DatasetReader::readEvents(
-        std::vector<ScanEvent>& events,
-        std::string& errorMessage) const
+    bool DatasetReader::readEvents(std::vector<ScanEvent>& events, std::string& errorMessage) const
     {
         if (!m_isOpen)
         {
@@ -574,16 +530,13 @@ namespace rs::io
             return false;
         }
 
-        const auto eventPath =
-            m_directory / "events" / "events.csv";
+        const auto eventPath = m_directory / "events" / "events.csv";
 
         std::ifstream file(eventPath);
 
         if (!file.is_open())
         {
-            errorMessage = "Could not open event file: " +
-                eventPath.string();
-
+            errorMessage = "Could not open event file: " + eventPath.string();
             return false;
         }
 

@@ -8,7 +8,6 @@
 
 namespace rs
 {
-
     struct FrameRecord
     {
         std::uint64_t sequence = 0;

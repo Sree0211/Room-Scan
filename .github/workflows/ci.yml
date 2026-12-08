@@ -27,6 +27,10 @@ jobs:
             build_preset: build-macos-debug
             test_dir: build/macos/Debug
 
+    env:
+      # vcpkg's built packages are made as zip and the folder is cached
+      VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/.vcpkg-bincache
+
     steps:
       - uses: actions/checkout@v4
 
@@ -36,7 +40,9 @@ jobs:
           sudo apt update
           sudo apt install -y \
             cmake ninja-build build-essential \
-            git curl zip unzip tar pkg-config
+            git curl zip unzip tar pkg-config \
+            autoconf autoconf-archive automake libtool \
+            libxi-dev libxtst-dev libxrandr-dev
 
       - name: Install macOS dependencies
         if: runner.os == 'macOS'
@@ -49,9 +55,27 @@ jobs:
           git clone https://github.com/microsoft/vcpkg.git "$VCPKG_ROOT"
           "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
           echo "VCPKG_ROOT=$VCPKG_ROOT" >> "$GITHUB_ENV"
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE"
+
+      - name: Reuse vcpkg binary cache
+        id: vcpkg-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ matrix.os }}-${{ matrix.configure_preset }}-${{ hashFiles('vcpkg.json') }}
+          restore-keys: |
+            vcpkg-${{ matrix.os }}-${{ matrix.configure_preset }}-
 
       - name: Configure CMake
         run: cmake --preset ${{ matrix.configure_preset }}
+
+      # Save after vcpkg has built, even when a later step fails
+      - name: Save vcpkg binary cache
+        if: always() && steps.vcpkg-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ matrix.os }}-${{ matrix.configure_preset }}-${{ hashFiles('vcpkg.json') }}
 
       - name: Build RoomScan
         run: cmake --build --preset ${{ matrix.build_preset }} --parallel 4

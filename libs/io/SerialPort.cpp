@@ -14,11 +14,11 @@ namespace rs::io
         close();
     }
 
-    bool SerialPort::open( const std::string& device, std::string& errorMessage)
+    bool SerialPort::open(const std::string& device, std::string& errorMessage)
     {
         close();
 
-        m_fileDescriptor = ::open( device.c_str(), O_RDWR | O_NOCTTY);
+        m_fileDescriptor = ::open(device.c_str(), O_RDWR | O_NOCTTY);
 
         if (m_fileDescriptor < 0)
         {
@@ -37,8 +37,13 @@ namespace rs::io
             return false;
         }
 
-        cfsetispeed(&options, B115200);
-        cfsetospeed(&options, B115200);
+        if (cfsetispeed(&options, B115200) != 0 || cfsetospeed(&options, B115200) != 0)
+        {
+            errorMessage = "Could not set baud rate: ";
+            errorMessage += std::strerror(errno);
+            close();
+            return false;
+        }
 
         options.c_cflag &= ~PARENB;
         options.c_cflag &= ~CSTOPB;
@@ -54,8 +59,8 @@ namespace rs::io
         options.c_iflag &= ~(IXON | IXOFF | IXANY);
         options.c_oflag &= ~OPOST;
 
-        options.c_cc[VMIN] = 0;
-        options.c_cc[VTIME] = 1;
+        options.c_cc[VMIN] = 0;     // No minimum number of bytes req.
+        options.c_cc[VTIME] = 1;    // wait upto 0.1 secs for input
 
         if (tcsetattr(m_fileDescriptor, TCSANOW, &options) != 0)
         {
@@ -71,7 +76,7 @@ namespace rs::io
         return true;
     }
 
-    int SerialPort::readSome(char* buffer, std::size_t size, std::string& errorMessage)
+    int SerialPort::readBuffer(char* buffer, std::size_t size, std::string& errorMessage)
     {
         if (m_fileDescriptor < 0)
         {
@@ -83,7 +88,7 @@ namespace rs::io
 
         if (count < 0)
         {
-            if (errno == EINTR)
+            if (errno == EINTR) // If operation was interrupted by a signal
             {
                 return 0;
             }

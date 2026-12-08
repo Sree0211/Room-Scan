@@ -17,7 +17,7 @@ namespace rs::io
         SerialPort& operator=(const SerialPort&) = delete;
 
         bool open(const std::string& device, std::string& errorMessage);
-        int readSome(char* buffer, std::size_t size, std::string& errorMessage);
+        int readBuffer(char* buffer, std::size_t size, std::string& errorMessage);
         void close() noexcept;
 
     private:
