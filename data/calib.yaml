@@ -1,0 +1,116 @@
+%YAML:1.0
+---
+image_width: 1280
+image_height: 800
+camera_matrix: !!opencv-matrix
+   rows: 3
+   cols: 3
+   dt: d
+   data: [ 2099.2404242941257, 0., 698.20151296283825, 0.,
+       2105.9600848431264, 204.36932245093189, 0., 0., 1. ]
+distortion_coefficients: !!opencv-matrix
+   rows: 1
+   cols: 5
+   dt: d
+   data: [ 0.041586711053748691, 2.7227136141956141,
+       -0.034376892450601458, 0.01148630540731516, -33.004012706085724 ]
+rms_reprojection_error_px: 1.2383366823196411
+board_width: 8
+board_height: 6
+square_length_m: 0.029999999329447746
+marker_length_m: 0.02199999988079071
+dictionary: 7
+accepted_image_count: 23
+views:
+   -
+      image: "data/calib_input/image_20261129_110934_781105.jpg"
+      detected_corners: 23
+      reprojection_error_px: 0.68559229373931885
+   -
+      image: "data/calib_input/image_20261129_110938_892626.jpg"
+      detected_corners: 35
+      reprojection_error_px: 0.31090781092643738
+   -
+      image: "data/calib_input/image_20261129_110947_612422.jpg"
+      detected_corners: 35
+      reprojection_error_px: 0.48060131072998047
+   -
+      image: "data/calib_input/image_20261129_110953_294124.jpg"
+      detected_corners: 16
+      reprojection_error_px: 0.36898109316825867
+   -
+      image: "data/calib_input/image_20261129_110957_296449.jpg"
+      detected_corners: 35
+      reprojection_error_px: 0.38993963599205017
+   -
+      image: "data/calib_input/image_20261129_110959_008901.jpg"
+      detected_corners: 15
+      reprojection_error_px: 0.32994943857192993
+   -
+      image: "data/calib_input/image_20261129_111002_695586.jpg"
+      detected_corners: 15
+      reprojection_error_px: 0.67139565944671631
+   -
+      image: "data/calib_input/image_20261129_111004_975986.jpg"
+      detected_corners: 18
+      reprojection_error_px: 0.23259399831295013
+   -
+      image: "data/calib_input/image_20261129_111008_454646.jpg"
+      detected_corners: 31
+      reprojection_error_px: 0.76282894611358643
+   -
+      image: "data/calib_input/image_20261129_111011_813152.jpg"
+      detected_corners: 35
+      reprojection_error_px: 0.42641761898994446
+   -
+      image: "data/calib_input/image_20261129_111013_210283.jpg"
+      detected_corners: 35
+      reprojection_error_px: 0.46353402733802795
+   -
+      image: "data/calib_input/image_20261129_111019_335217.jpg"
+      detected_corners: 12
+      reprojection_error_px: 0.34129685163497925
+   -
+      image: "data/calib_input/image_20261129_111021_368977.jpg"
+      detected_corners: 35
+      reprojection_error_px: 0.48686394095420837
+   -
+      image: "data/calib_input/image_20261129_111023_730792.jpg"
+      detected_corners: 35
+      reprojection_error_px: 0.66191309690475464
+   -
+      image: "data/calib_input/image_20261129_111931_515610.jpg"
+      detected_corners: 35
+      reprojection_error_px: 1.7353954315185547
+   -
+      image: "data/calib_input/image_20261129_111936_126664.jpg"
+      detected_corners: 35
+      reprojection_error_px: 1.2122558355331421
+   -
+      image: "data/calib_input/image_20261129_111938_081903.jpg"
+      detected_corners: 35
+      reprojection_error_px: 1.2648019790649414
+   -
+      image: "data/calib_input/image_20261129_111941_083860.jpg"
+      detected_corners: 35
+      reprojection_error_px: 1.0493029356002808
+   -
+      image: "data/calib_input/image_20261129_111944_594726.jpg"
+      detected_corners: 35
+      reprojection_error_px: 1.6948585510253906
+   -
+      image: "data/calib_input/image_20261129_111947_865483.jpg"
+      detected_corners: 35
+      reprojection_error_px: 1.9082701206207275
+   -
+      image: "data/calib_input/image_20261129_111951_236343.jpg"
+      detected_corners: 35
+      reprojection_error_px: 1.2758743762969971
+   -
+      image: "data/calib_input/image_20261129_111954_139480.jpg"
+      detected_corners: 35
+      reprojection_error_px: 0.95373618602752686
+   -
+      image: "data/calib_input/image_20261129_111957_062380.jpg"
+      detected_corners: 35
+      reprojection_error_px: 3.354445219039917

@@ -69,6 +69,7 @@ Testing/
 
 # Calibration input images
 data/calib_input/**
+data/test_001/**
 !data/calib_input/.gitkeep
 
 # Python environments

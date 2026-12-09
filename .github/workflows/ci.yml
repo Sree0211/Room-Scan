@@ -42,7 +42,7 @@ jobs:
             cmake ninja-build build-essential \
             git curl zip unzip tar pkg-config \
             autoconf autoconf-archive automake libtool \
-            libxi-dev libxtst-dev libxrandr-dev
+            libxi-dev libxtst-dev libxrandr-dev libltdl-dev
 
       - name: Install macOS dependencies
         if: runner.os == 'macOS'
