@@ -1,0 +1,5 @@
+sequence,timestamp_ns,filename
+1,1000000,frame_000001.png
+2,2000000,frame_000002.png
+3,3000000,frame_000003.png
+4,4000000,frame_000004.png

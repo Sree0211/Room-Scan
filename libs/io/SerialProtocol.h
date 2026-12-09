@@ -21,7 +21,7 @@ namespace rs::io
     {
         ProtocolMessageType type = ProtocolMessageType::Event;
 
-        // Device information
+        // Device information (eg: from esp)
         int protocolVersion = 0;
         std::string deviceType;
         std::string firmwareVersion;

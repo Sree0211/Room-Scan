@@ -69,7 +69,7 @@ foreach(target IN ITEMS
     rs_scan
 )
     rs_configure_target(${target})
-    target_link_libraries(${target} PRIVATE ${OpenCV_LIBS})
+    target_link_libraries(${target} PUBLIC ${OpenCV_LIBS})
 endforeach()
 
 target_link_libraries(rs_calibrate PRIVATE

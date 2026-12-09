@@ -1,0 +1,2 @@
+sequence,device_timestamp_us,host_receipt_timestamp_ns,type,value
+1,500,1000000,BUTTON_PRESSED,1

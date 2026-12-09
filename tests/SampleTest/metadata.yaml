@@ -1,0 +1,9 @@
+%YAML:1.0
+---
+format_version: 1
+camera_width: 48
+camera_height: 64
+camera_fps: 0.
+calibration_file: ""
+frame_count: 4.
+event_count: 1.

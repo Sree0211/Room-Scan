@@ -40,9 +40,9 @@ namespace rs::io
             const char* begin = text.data();
             const char* end = begin + text.size();
 
-            const T result = std::from_chars(begin, end, value);
+            const std::from_chars_result result = std::from_chars(begin, end, value);
 
-            return result.ec == std::errc{} && result.ptr == end;
+            return result.ec == std::errc() && result.ptr == end;
         }
 
         bool isValidEventName(std::string_view name)
