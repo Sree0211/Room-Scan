@@ -42,7 +42,6 @@ target_include_directories(rs_camera PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/libs/camera
 )
 
-
 # Dataset I/O library
 add_library(rs_io
     libs/io/DatasetV1.cpp
@@ -53,6 +52,12 @@ add_library(rs_io
 target_include_directories(rs_io PUBLIC
     ${CMAKE_CURRENT_SOURCE_DIR}/libs/core
     ${CMAKE_CURRENT_SOURCE_DIR}/libs/io
+)
+
+# Core library
+add_library(rs_core 
+    libs/core/Pose3d.h 
+    libs/geometry/Geometry.cpp
 )
 
 # Executables
@@ -66,7 +71,8 @@ foreach(target IN ITEMS
     rs_io
     rs_calibrate
     rs_record
-    rs_scan
+    rs_scan 
+    rs_core
 )
     rs_configure_target(${target})
     target_link_libraries(${target} PUBLIC ${OpenCV_LIBS})
@@ -80,9 +86,13 @@ target_link_libraries(rs_scan PRIVATE
     rs_camera
 )
 
+target_link_libraries(rs_core PUBLIC 
+    Eigen3::Eigen)
+
 target_link_libraries(rs_record PRIVATE
     rs_io 
-    Threads::Threads
+    rs_core
+    Threads::Threads 
 )
 
 # Tests
