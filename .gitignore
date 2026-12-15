@@ -78,3 +78,7 @@ venv/
 __pycache__/
 .Python
 __pypackages__/
+
+# Firmware files
+firmware/rig_s3/sdkconfig
+firmware/rig_s3/sdkconfig.old
