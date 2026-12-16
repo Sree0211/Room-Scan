@@ -3,6 +3,7 @@ find_package(GTest CONFIG REQUIRED)
 add_executable(RoomScanTests 
     IO/test_serialProtocol.cpp 
     IO/test_dataset.cpp 
+    IO/test_clockSync.cpp 
     Core/test_pose3d.cpp)
 
 target_compile_definitions(RoomScanTests PRIVATE

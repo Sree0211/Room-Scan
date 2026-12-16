@@ -64,7 +64,7 @@ vcpkg_installed/
 *.dwo
 
 # test output & cache
-Testing/
+tests/SampleTest/**
 .cache/
 
 # Calibration input images

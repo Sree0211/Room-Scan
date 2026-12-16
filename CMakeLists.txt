@@ -47,6 +47,7 @@ add_library(rs_io
     libs/io/DatasetV1.cpp
     libs/io/SerialProtocol.cpp
     libs/io/SerialPort.cpp
+    libs/io/ClockSync.cpp
 )
 
 target_include_directories(rs_io PUBLIC
